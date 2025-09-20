@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo de validaciones
+     de expresiones regulares</title>
+</head>
+
+<body style="font-family: Arial; text-align: center; margin-top: 50px;">
+  <h2>Validar Correo Electrónico</h2>
+  <input type="text" id="email" placeholder="Ingresar correo electrónico">
+  <button onclick="validar()">Validar</button>
+  <p id="resultado"></p>
+
+  <script>
+    function validar() {
+      let email = document.getElementById("email").value;
+      let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      let resultado = regex.test(email) 
+        ? "✅ Correo válido" 
+        : "❌ Correo inválido";
+      document.getElementById("resultado").innerText = resultado;
+    }
+  </script>
+</body>
+</html>
